@@ -1,0 +1,2013 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061522">
+<meta name="description" content="HIRMAN STAR — Seafood trading, shrimp aquaculture, maritime transport and international logistics.">
+<title>HIRMAN STAR | Beyond the Ocean</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#061522;
+  --deep:#03101b;
+  --blue:#0a2b40;
+  --cyan:#5bc8e8;
+  --ice:#b9eaff;
+  --orange:#f19a50;
+  --white:#f4f8fb;
+  --muted:#a8bac7;
+  --line:rgba(255,255,255,.12);
+  --glass:rgba(7,25,39,.72);
+  --radius:26px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--white);
+  background:var(--deep);
+  overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;max-width:100%}
+
+.container{
+  width:min(1220px,91%);
+  margin:auto;
+}
+
+/* =========================================
+   HOMEPAGE BACKGROUND
+   Original design preserved.
+   Logo is more visible.
+========================================= */
+.brand-background{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  overflow:hidden;
+  pointer-events:none;
+  background:transparent;
+}
+
+.brand-background img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:cover;
+  object-position:center;
+  opacity:1;
+  filter:none;
+}
+
+.brand-background::after{
+  display:none;
+}
+
+/* Mobile portrait background layer.
+   The desktop logo remains the original horizontal image. */
+.brand-background::before{
+  content:"";
+  display:none;
+  position:absolute;
+  inset:0;
+  background-image:url("images/hirmanstar-logo-vertical.jpg");
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  opacity:.56;
+  filter:brightness(.72) saturate(.85);
+}
+
+.background-glow{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:none;
+}
+
+/* =========================================
+   GENERAL
+========================================= */
+
+.section{
+  position:relative;
+  padding:115px 0;
+}
+
+.section-heading{
+  max-width:760px;
+  margin-bottom:52px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:19px;
+}
+
+.eyebrow::before{
+  content:"";
+  width:28px;
+  height:1px;
+  background:var(--orange);
+}
+
+.section-heading h2{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  max-width:650px;
+}
+
+.accent{color:var(--cyan)}
+.orange{color:var(--orange)}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  min-height:53px;
+  padding:0 25px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.7px;
+  transition:.3s ease;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+
+.btn-primary{
+  color:#061522;
+  background:linear-gradient(110deg,#8fe0f6,#4bb6db);
+  box-shadow:0 12px 35px rgba(63,177,217,.16);
+}
+
+.btn-primary:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(63,177,217,.3);
+}
+
+.btn-outline{
+  border-color:rgba(255,255,255,.25);
+  color:white;
+  background:rgba(255,255,255,.04);
+}
+
+.btn-outline:hover{
+  border-color:var(--cyan);
+  background:rgba(91,200,232,.1);
+  transform:translateY(-3px);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header{
+  position:fixed;
+  z-index:100;
+  top:0;
+  left:0;
+  width:100%;
+  transition:.35s ease;
+  border-bottom:1px solid transparent;
+}
+
+header.scrolled{
+  background:rgba(3,15,25,.91);
+  backdrop-filter:blur(20px);
+  border-color:var(--line);
+}
+
+.navbar{
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.wordmark{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex-shrink:0;
+}
+
+.wordmark strong{
+  font-family:Manrope,sans-serif;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.wordmark span{
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--cyan);
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:27px;
+}
+
+.nav-links a{
+  color:#d5e0e8;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.5px;
+  transition:.25s;
+}
+
+.nav-links a:hover{color:var(--cyan)}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.language{
+  background:rgba(255,255,255,.06);
+  color:white;
+  border:1px solid var(--line);
+  padding:10px 13px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+.menu-toggle{
+  display:none;
+  width:43px;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:white;
+  background:rgba(255,255,255,.05);
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* =========================================
+   HOMEPAGE / HERO
+   Original design maintained.
+========================================= */
+
+.hero{
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding:145px 0 100px;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  border:1px solid rgba(91,200,232,.12);
+  border-radius:50%;
+  right:-220px;
+  top:12%;
+  box-shadow:
+    0 0 0 55px rgba(91,200,232,.025),
+    0 0 0 110px rgba(91,200,232,.018);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:850px;
+}
+
+.hero-kicker{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin-bottom:27px;
+}
+
+.hero-kicker span{
+  width:35px;
+  height:1px;
+  background:var(--orange);
+}
+
+.hero h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(54px,10vw,112px);
+  font-weight:800;
+  line-height:.94;
+  letter-spacing:-5px;
+  max-width:950px;
+}
+
+.hero h1 .line-two{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(220,244,255,.85);
+}
+
+.hero-description{
+  color:#c0d0da;
+  font-size:16px;
+  line-height:1.9;
+  max-width:590px;
+  margin:32px 0;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.hero-bottom{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  margin-top:75px;
+  padding-top:25px;
+  border-top:1px solid var(--line);
+  max-width:740px;
+}
+
+.hero-stat strong{
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+.hero-stat span{
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   OCEAN BLUE THEME
+   Applies AFTER the homepage only.
+========================================= */
+/* =========================================
+   HIRMAN STAR — CONTINUOUS OCEAN IDENTITY
+========================================= */
+
+:root{
+  --navy:#061522;
+  --deep:#03101b;
+  --blue:#0a2b40;
+
+  --gold:#d9b66f;
+  --gold-light:#f0d69a;
+
+  --cyan:#80cce5;
+  --ice:#c5e8f5;
+
+  --white:#f4f8fb;
+  --muted:#b2c3cf;
+
+  --line:rgba(255,255,255,.13);
+  --glass:rgba(3,19,32,.89);
+}
+
+/* Keep one continuous background */
+
+body{
+  background:#03101b;
+}
+
+.brand-background img{
+  opacity:1;
+  filter:brightness(.72) saturate(.85);
+}
+
+/* Dark translucent section layers */
+
+.brand-statement,
+#about,
+#business,
+#fleet,
+#seafood,
+.section:not(#about):not(#business):not(#fleet):not(#seafood):not(#contact),
+#contact,
+footer{
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(3,20,34,.90),
+      rgba(5,30,47,.87)
+    );
+
+  backdrop-filter:blur(3px);
+}
+
+/* Gold details */
+
+.eyebrow{
+  color:var(--gold);
+}
+
+.eyebrow::before{
+  background:var(--gold);
+}
+
+.accent{
+  color:var(--gold-light);
+}
+
+/* Section borders */
+
+.section,
+.brand-statement,
+footer{
+  border-color:rgba(217,182,111,.16);
+}
+
+/* Glass cards */
+
+.business-card,
+.about-point,
+.process-item,
+.value-item{
+
+  background:rgba(3,19,32,.86);
+
+  border:1px solid rgba(217,182,111,.18);
+}
+
+.business-card:hover,
+.about-point:hover,
+.value-item:hover{
+
+  border-color:rgba(217,182,111,.65);
+}
+
+/* Gold buttons */
+
+.btn-primary{
+
+  background:linear-gradient(
+    110deg,
+    #f0d69a,
+    #c9a45c
+  );
+
+  color:#071522;
+
+  box-shadow:0 12px 35px rgba(217,182,111,.18);
+}
+
+/* Navigation glass */
+
+header.scrolled{
+
+  background:rgba(3,15,25,.88);
+
+  backdrop-filter:blur(22px);
+
+  border-bottom:1px solid rgba(217,182,111,.22);
+}
+
+/* Softer text */
+
+.section-heading p,
+.about-copy p,
+.business-card p,
+.process-item p{
+
+  color:#b9cbd6;
+}
+
+/* Clear separation between homepage and ocean sections */
+
+.brand-statement{
+  position:relative;
+  padding:65px 0;
+  border-top:1px solid rgba(120,206,239,.19);
+  border-bottom:1px solid rgba(120,206,239,.19);
+  overflow:hidden;
+}
+
+.statement-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:45px;
+}
+
+.statement-inner h2{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(24px,4vw,43px);
+  line-height:1.2;
+  max-width:700px;
+  letter-spacing:-1.5px;
+}
+
+.statement-mark{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(45px,8vw,95px);
+  font-weight:800;
+  letter-spacing:-5px;
+  color:rgba(170,220,240,.12);
+  white-space:nowrap;
+}
+
+/* =========================================
+   BLUE SECTION DETAILS
+========================================= */
+
+#about,
+#business,
+#fleet,
+#seafood,
+#contact{
+  border-bottom:1px solid rgba(111,194,228,.10);
+}
+
+#about .eyebrow::before,
+#business .eyebrow::before,
+#fleet .eyebrow::before,
+#seafood .eyebrow::before,
+.section:not(#about):not(#business):not(#fleet):not(#seafood):not(#contact) .eyebrow::before,
+#contact .eyebrow::before{
+  background:#65c8ed;
+}
+
+#about .accent,
+#business .accent,
+#fleet .accent,
+#seafood .accent,
+.section:not(#about):not(#business):not(#fleet):not(#seafood):not(#contact) .accent,
+#contact .accent{
+  color:#75d5f5;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-visual{
+  min-height:510px;
+  position:relative;
+  border-radius:35px;
+  overflow:hidden;
+  background:#0b2b40;
+  border:1px solid rgba(120,205,240,.2);
+  box-shadow:0 20px 70px rgba(0,0,0,.18);
+}
+
+.about-visual img{
+  width:100%;
+  height:100%;
+  min-height:510px;
+  object-fit:cover;
+  transition:transform .8s;
+}
+
+.about-visual:hover img{transform:scale(1.04)}
+
+.about-visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(2,14,24,.65),transparent 65%);
+}
+
+.about-caption{
+  position:absolute;
+  z-index:2;
+  bottom:28px;
+  left:30px;
+  font-family:Manrope,sans-serif;
+  font-size:25px;
+  font-weight:800;
+}
+
+.about-copy p{
+  color:#b7d0df;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.about-points{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin-top:28px;
+}
+
+.about-point{
+  padding:17px;
+  border:1px solid rgba(115,200,235,.16);
+  border-radius:15px;
+  background:rgba(37,111,148,.15);
+  transition:.3s;
+}
+
+.about-point:hover{
+  border-color:rgba(91,200,232,.48);
+  background:rgba(37,111,148,.27);
+  transform:translateY(-3px);
+}
+
+.about-point strong{
+  display:block;
+  color:var(--ice);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.about-point span{
+  color:#a9c5d5;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* =========================================
+   BUSINESS AREAS
+========================================= */
+
+.business-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.business-card{
+  min-height:310px;
+  padding:32px;
+  border:1px solid rgba(112,198,235,.19);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(20,83,119,.48),rgba(3,29,49,.86));
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.business-card::before{
+  content:"";
+  position:absolute;
+  width:200px;
+  height:200px;
+  right:-100px;
+  top:-110px;
+  border-radius:50%;
+  background:rgba(91,200,232,.07);
+  transition:.4s;
+}
+
+.business-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(91,200,232,.55);
+  background:linear-gradient(145deg,rgba(24,100,143,.62),rgba(4,34,57,.95));
+}
+
+.business-card:hover::before{
+  transform:scale(1.5);
+}
+
+.business-number{
+  font-family:Manrope,sans-serif;
+  color:rgba(130,210,245,.28);
+  font-size:45px;
+  font-weight:800;
+  margin-bottom:28px;
+}
+
+.business-card h3{
+  font-family:Manrope,sans-serif;
+  font-size:23px;
+  margin-bottom:15px;
+}
+
+.business-card p{
+  color:#b2cad9;
+  font-size:13px;
+  line-height:1.85;
+}
+
+.card-arrow{
+  position:absolute;
+  right:28px;
+  bottom:27px;
+  color:#70d5f5;
+  font-size:22px;
+}
+
+/* =========================================
+   VESSEL GALLERY
+========================================= */
+
+.fleet-section{
+  background-color:#041e32;
+}
+
+.fleet-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:245px 245px;
+  gap:15px;
+}
+
+.fleet-card{
+  position:relative;
+  border-radius:23px;
+  overflow:hidden;
+  border:1px solid rgba(115,201,235,.2);
+  background:#102d40;
+}
+
+.fleet-card:nth-child(1){
+  grid-column:span 4;
+  grid-row:span 2;
+}
+
+.fleet-card:nth-child(2),
+.fleet-card:nth-child(3){
+  grid-column:span 2;
+}
+
+.fleet-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s;
+}
+
+.fleet-card:hover img{transform:scale(1.07)}
+
+.fleet-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(2,13,22,.75),transparent 55%);
+}
+
+.fleet-label{
+  position:absolute;
+  z-index:2;
+  bottom:22px;
+  left:24px;
+  font-family:Manrope,sans-serif;
+  font-size:15px;
+  font-weight:800;
+}
+
+/* =========================================
+   SEAFOOD
+========================================= */
+
+.seafood-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.seafood-card{
+  min-height:380px;
+  position:relative;
+  overflow:hidden;
+  border-radius:27px;
+  border:1px solid rgba(115,201,235,.2);
+  background:#0b293d;
+}
+
+.seafood-card img{
+  width:100%;
+  height:100%;
+  min-height:380px;
+  object-fit:cover;
+  transition:transform .8s;
+}
+
+.seafood-card:hover img{transform:scale(1.06)}
+
+.seafood-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(2,13,22,.92),rgba(2,13,22,.02) 75%);
+}
+
+.seafood-info{
+  position:absolute;
+  z-index:2;
+  left:30px;
+  right:30px;
+  bottom:28px;
+}
+
+.seafood-info span{
+  color:#73d5f4;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.seafood-info h3{
+  font-family:Manrope,sans-serif;
+  font-size:26px;
+  margin:9px 0;
+}
+
+.seafood-info p{
+  color:#c1d0d9;
+  font-size:12px;
+  line-height:1.7;
+  max-width:430px;
+}
+
+/* =========================================
+   PROCESS
+========================================= */
+
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.process-item{
+  padding:27px 22px;
+  border-top:1px solid rgba(91,200,232,.55);
+  background:rgba(30,104,144,.18);
+  border:1px solid rgba(105,193,229,.13);
+  border-top:2px solid #53bde4;
+  border-radius:0 0 18px 18px;
+  transition:.3s;
+}
+
+.process-item:hover{
+  background:rgba(40,132,174,.22);
+  transform:translateY(-5px);
+}
+
+.process-item span{
+  color:#7bd7f5;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.process-item h3{
+  font-size:17px;
+  margin:19px 0 12px;
+}
+
+.process-item p{
+  color:#afc9d9;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* =========================================
+   VALUES
+========================================= */
+
+.values-panel{
+  border:1px solid rgba(111,200,238,.2);
+  border-radius:35px;
+  padding:65px;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(55,160,203,.17),transparent 45%),
+    linear-gradient(140deg,rgba(13,65,99,.75),rgba(3,28,47,.9));
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+}
+
+.values-panel h2{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.12;
+  letter-spacing:-1.5px;
+}
+
+.values-panel p{
+  color:#b2cbd9;
+  font-size:14px;
+  line-height:1.9;
+  margin-top:20px;
+}
+
+.values-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  align-content:center;
+}
+
+.value-item{
+  padding:19px;
+  border:1px solid rgba(113,200,235,.17);
+  border-radius:16px;
+  background:rgba(38,116,153,.17);
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.value-item:hover{
+  background:rgba(49,145,185,.25);
+  border-color:rgba(91,200,232,.45);
+}
+
+.value-item::before{
+  content:"✦";
+  color:#76d6f4;
+  margin-right:10px;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section{
+  padding-bottom:130px;
+}
+
+.contact-panel{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  border:1px solid rgba(113,200,235,.2);
+  border-radius:30px;
+  overflow:hidden;
+  background:rgba(3,29,49,.8);
+  box-shadow:0 25px 80px rgba(0,0,0,.18);
+}
+
+.contact-info{
+  padding:55px;
+  background:linear-gradient(145deg,#104c70,#06263f);
+}
+
+.contact-info h2{
+  font-family:Manrope,sans-serif;
+  font-size:39px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.contact-info p{
+  color:#b9d1df;
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:35px;
+}
+
+.contact-detail{
+  padding:17px 0;
+  border-top:1px solid rgba(255,255,255,.13);
+}
+
+.contact-detail span{
+  display:block;
+  color:#78d5f4;
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.contact-detail a,
+.contact-detail strong{
+  font-size:14px;
+  font-weight:600;
+}
+
+.contact-form{
+  padding:55px;
+  background:rgba(3,28,47,.6);
+}
+
+.contact-form h3{
+  font-family:Manrope,sans-serif;
+  font-size:25px;
+  margin-bottom:27px;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+  display:block;
+  font-size:10px;
+  color:#b5cbd8;
+  font-weight:700;
+  margin-bottom:9px;
+  letter-spacing:.7px;
+}
+
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+  padding:15px 16px;
+  color:white;
+  background:rgba(40,112,149,.14);
+  border:1px solid rgba(119,202,236,.18);
+  border-radius:12px;
+  outline:none;
+  font:inherit;
+  font-size:12px;
+  transition:.25s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+  border-color:#64c9eb;
+  background:rgba(40,112,149,.23);
+}
+
+.field textarea{
+  resize:vertical;
+  min-height:125px;
+}
+
+.field select option{
+  background:#071b2a;
+  color:white;
+}
+
+.field input::placeholder,
+.field textarea::placeholder{
+  color:#7998aa;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+  border-top:1px solid rgba(111,200,238,.15);
+  padding:55px 0 25px;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  padding-bottom:40px;
+}
+
+.footer-brand strong{
+  font-family:Manrope,sans-serif;
+  font-size:27px;
+  letter-spacing:3px;
+}
+
+.footer-brand p{
+  color:#a9c4d4;
+  font-size:12px;
+  line-height:1.8;
+  max-width:330px;
+  margin-top:15px;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  align-content:flex-start;
+}
+
+.footer-links a{
+  color:#c3d1db;
+  font-size:11px;
+  transition:.25s;
+}
+
+.footer-links a:hover{color:#75d5f5}
+
+.footer-bottom{
+  border-top:1px solid rgba(111,200,238,.14);
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#91adbf;
+  font-size:10px;
+}
+
+/* =========================================
+   REVEAL ANIMATION
+========================================= */
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================================
+   RTL
+========================================= */
+
+html[dir="rtl"] body{
+  font-family:Arial,sans-serif;
+}
+
+html[dir="rtl"] .eyebrow::before{display:none}
+
+html[dir="rtl"] .eyebrow::after{
+  content:"";
+  width:28px;
+  height:1px;
+  background:#65c8ed;
+}
+
+html[dir="rtl"] .about-caption{
+  left:auto;
+  right:30px;
+}
+
+html[dir="rtl"] .fleet-label{
+  left:auto;
+  right:24px;
+}
+
+html[dir="rtl"] .seafood-info{
+  left:auto;
+  right:30px;
+}
+
+html[dir="rtl"] .value-item::before{
+  margin-right:0;
+  margin-left:10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1050px){
+  .nav-links{gap:15px}
+  .nav-links a{font-size:10px}
+  .about-grid{gap:35px}
+  .business-card{padding:25px}
+}
+
+@media(max-width:800px){
+
+  .navbar{height:75px}
+
+  .menu-toggle{display:block}
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:75px;
+    left:4%;
+    right:4%;
+    padding:25px;
+    border:1px solid rgba(113,200,235,.2);
+    border-radius:20px;
+    background:rgba(3,24,41,.97);
+    backdrop-filter:blur(20px);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+
+  .nav-links.open{display:flex}
+
+  .nav-links a{
+    padding:15px 5px;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+
+  .nav-links a:last-child{border:0}
+
+  .nav-actions{gap:9px}
+
+  .wordmark strong{font-size:20px}
+  .wordmark span{font-size:7px}
+
+  .hero{
+    min-height:850px;
+    padding-top:130px;
+  }
+
+  .hero h1{letter-spacing:-3px}
+
+  .hero-bottom{
+    gap:22px;
+    flex-wrap:wrap;
+  }
+
+  .about-grid{grid-template-columns:1fr}
+
+  .about-visual,
+  .about-visual img{min-height:390px}
+
+  .business-grid{grid-template-columns:1fr 1fr}
+
+  .fleet-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:300px 190px 190px;
+  }
+
+  .fleet-card:nth-child(1){
+    grid-column:span 2;
+    grid-row:auto;
+  }
+
+  .fleet-card:nth-child(2),
+  .fleet-card:nth-child(3){
+    grid-column:span 1;
+  }
+
+  .process-grid{grid-template-columns:1fr 1fr}
+
+  .values-panel{
+    padding:40px;
+    grid-template-columns:1fr;
+  }
+
+  .contact-panel{grid-template-columns:1fr}
+
+  .statement-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:550px){
+
+  .container{width:90%}
+
+  .section{padding:80px 0}
+
+  .hero{
+    min-height:800px;
+    padding:125px 0 70px;
+  }
+
+  .hero h1{
+    font-size:58px;
+    letter-spacing:-3px;
+  }
+
+  .hero-description{font-size:14px}
+
+  .hero-bottom{
+    margin-top:55px;
+    gap:22px;
+  }
+
+  .hero-stat{min-width:40%}
+
+  .hero-stat strong{font-size:19px}
+
+  .hero-stat span{font-size:8px}
+
+  .hero-buttons .btn{width:100%}
+
+  /* MOBILE FULL-SCREEN VERTICAL LOGO */
+
+  .brand-background{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+
+  .brand-background img{
+    display:none;
+  }
+
+  .brand-background::before{
+    content:"";
+    display:block;
+    position:absolute;
+    inset:0;
+    background-image:url("images/hirmanstar-logo-vertical.jpg");
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    opacity:1;
+  }
+
+  .business-grid{grid-template-columns:1fr}
+
+  .business-card{min-height:260px}
+
+  .fleet-grid{
+    grid-template-columns:1fr;
+    grid-template-rows:280px 210px 210px 210px 210px;
+  }
+
+  .fleet-card:nth-child(1),
+  .fleet-card:nth-child(2),
+  .fleet-card:nth-child(3){
+    grid-column:span 1;
+  }
+
+  .seafood-grid{grid-template-columns:1fr}
+
+  .seafood-card,
+  .seafood-card img{min-height:330px}
+
+  .process-grid{grid-template-columns:1fr}
+
+  .values-panel{padding:28px 22px}
+
+  .values-list{grid-template-columns:1fr}
+
+  .contact-info,
+  .contact-form{padding:32px 23px}
+
+  .contact-info h2{font-size:33px}
+
+  .form-row{grid-template-columns:1fr}
+
+  .footer-top{flex-direction:column}
+
+  .footer-bottom{flex-direction:column}
+
+  .section-heading h2{letter-spacing:-1px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE LOGO BACKGROUND -->
+
+<div class="brand-background">
+  <img src="images/hirmanstar-logo.png" alt="">
+</div>
+
+<div class="background-glow"></div>
+<div class="grain"></div>
+
+<!-- HEADER -->
+
+<header id="header">
+  <div class="container navbar">
+
+    <a href="#home" class="wordmark">
+      <strong></strong>
+      <span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-en="HOME" data-fa="خانه">HOME</a>
+      <a href="#about" data-en="ABOUT" data-fa="درباره ما">ABOUT</a>
+      <a href="#business" data-en="BUSINESS" data-fa="فعالیت‌ها">BUSINESS</a>
+      <a href="#fleet" data-en="FLEET" data-fa="ناوگان">FLEET</a>
+      <a href="#seafood" data-en="SEAFOOD" data-fa="محصولات دریایی">SEAFOOD</a>
+      <a href="#contact" data-en="CONTACT" data-fa="تماس">CONTACT</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="language" id="languageButton" type="button">EN / FA</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" type="button">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STATEMENT -->
+
+<section class="brand-statement">
+  <div class="container statement-inner reveal">
+    <h2
+      data-en="A stronger connection between the ocean and the world."
+      data-fa="پیوندی قدرتمندتر میان دریا و جهان.">
+      A stronger connection between the ocean and the world.
+    </h2>
+    <div class="statement-mark">HS.</div>
+  </div>
+</section>
+</main>
+</body>
+</html>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-visual reveal">
+      <img src="images/vessel-1.jpg" alt="HIRMAN STAR maritime operations">
+      <div class="about-caption" data-en="Driven by the ocean." data-fa="با الهام از دریا.">Driven by the ocean.</div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="section-heading">
+        <div class="eyebrow" data-en="WHO WE ARE" data-fa="درباره ما">WHO WE ARE</div>
+        <h2 data-en="Built around the <span class='accent'>ocean.</span> Focused on the future." data-fa="ساخته‌شده بر پایه <span class='accent'>دریا.</span> متمرکز بر آینده.">
+          Built around the <span class="accent">ocean.</span> Focused on the future.
+        </h2>
+      </div>
+
+      <p data-en="HIRMAN STAR operates across the maritime and seafood sectors, with a focus on seafood trading, shrimp aquaculture, shipping and international business connections."
+         data-fa="HIRMAN STAR در حوزه‌های دریایی و محصولات غذایی دریایی فعالیت می‌کند و بر تجارت آبزیان، پرورش میگو، حمل‌ونقل دریایی و ارتباطات تجاری بین‌المللی تمرکز دارد.">
+        HIRMAN STAR operates across the maritime and seafood sectors, with a focus on seafood trading, shrimp aquaculture, shipping and international business connections.
+      </p>
+
+      <p data-en="Our approach is built on dependable relationships, attention to quality and a long-term view of the opportunities offered by the global seafood and maritime industries."
+         data-fa="رویکرد ما بر پایه روابط قابل اعتماد، توجه به کیفیت و نگاهی بلندمدت به فرصت‌های صنعت جهانی آبزیان و دریانوردی شکل گرفته است.">
+        Our approach is built on dependable relationships, attention to quality and a long-term view of the opportunities offered by the global seafood and maritime industries.
+      </p>
+
+      <div class="about-points">
+        <div class="about-point">
+          <strong data-en="Global Perspective" data-fa="نگاه جهانی">Global Perspective</strong>
+          <span data-en="Connecting markets and opportunities." data-fa="پیوند بازارها و فرصت‌ها.">Connecting markets and opportunities.</span>
+        </div>
+
+        <div class="about-point">
+          <strong data-en="Quality First" data-fa="اولویت با کیفیت">Quality First</strong>
+          <span data-en="A commitment to high standards." data-fa="تعهد به استانداردهای بالا.">A commitment to high standards.</span>
+        </div>
+
+        <div class="about-point">
+          <strong data-en="Trusted Relations" data-fa="روابط قابل اعتماد">Trusted Relations</strong>
+          <span data-en="Building lasting partnerships." data-fa="ساخت همکاری‌های ماندگار.">Building lasting partnerships.</span>
+        </div>
+
+        <div class="about-point">
+          <strong data-en="Forward Thinking" data-fa="نگاه رو به آینده">Forward Thinking</strong>
+          <span data-en="Growing with the industry." data-fa="همراه با رشد صنعت.">Growing with the industry.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUSINESS -->
+
+<section class="section" id="business">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow" data-en="WHAT WE DO" data-fa="فعالیت‌های ما">WHAT WE DO</div>
+      <h2 data-en="Our business. <span class='accent'>Our world.</span>" data-fa="فعالیت ما. <span class='accent'>دنیای ما.</span>">
+        Our business. <span class="accent">Our world.</span>
+      </h2>
+      <p data-en="Our business areas connect essential parts of the maritime and seafood industries."
+         data-fa="حوزه‌های فعالیت ما بخش‌های مهمی از صنعت دریایی و محصولات غذایی دریایی را به یکدیگر متصل می‌کنند.">
+        Our business areas connect essential parts of the maritime and seafood industries.
+      </p>
+    </div>
+
+    <div class="business-grid">
+
+      <article class="business-card reveal">
+        <div class="business-number">01</div>
+        <h3 data-en="Seafood Trading" data-fa="تجارت محصولات دریایی">Seafood Trading</h3>
+        <p data-en="Seafood sourcing and trading with attention to product quality, dependable supply and international market requirements."
+           data-fa="تأمین و تجارت محصولات دریایی با توجه به کیفیت محصول، عرضه قابل اعتماد و نیازهای بازارهای بین‌المللی.">
+          Seafood sourcing and trading with attention to product quality, dependable supply and international market requirements.
+        </p>
+        <div class="card-arrow">↗</div>
+      </article>
+
+      <article class="business-card reveal">
+        <div class="business-number">02</div>
+        <h3 data-en="Shrimp Aquaculture" data-fa="پرورش میگو">Shrimp Aquaculture</h3>
+        <p data-en="Focused on shrimp farming, aquaculture development and the opportunities of responsible seafood production."
+           data-fa="تمرکز بر پرورش میگو، توسعه آبزی‌پروری و فرصت‌های تولید مسئولانه محصولات دریایی.">
+          Focused on shrimp farming, aquaculture development and the opportunities of responsible seafood production.
+        </p>
+        <div class="card-arrow">↗</div>
+      </article>
+
+      <article class="business-card reveal">
+        <div class="business-number">03</div>
+        <h3 data-en="Shipping & Logistics" data-fa="حمل‌ونقل و لجستیک">Shipping & Logistics</h3>
+        <p data-en="Maritime transport and logistics connections designed to support the movement of goods across markets."
+           data-fa="حمل‌ونقل دریایی و ارتباطات لجستیکی برای پشتیبانی از جابه‌جایی کالا میان بازارها.">
+          Maritime transport and logistics connections designed to support the movement of goods across markets.
+        </p>
+        <div class="card-arrow">↗</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+
+<section class="section fleet-section" id="fleet">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow" data-en="MARITIME OPERATIONS" data-fa="فعالیت‌های دریایی">MARITIME OPERATIONS</div>
+      <h2 data-en="The world moves <span class='accent'>by sea.</span>" data-fa="جهان از مسیر <span class='accent'>دریا</span> حرکت می‌کند.">
+        The world moves <span class="accent">by sea.</span>
+      </h2>
+      <p data-en="A maritime perspective shaped by vessels, shipping routes and the connections that keep global trade moving."
+         data-fa="نگاهی دریایی که با کشتی‌ها، مسیرهای حمل‌ونقل و ارتباطاتی شکل می‌گیرد که تجارت جهانی را به حرکت درمی‌آورند.">
+        A maritime perspective shaped by vessels, shipping routes and the connections that keep global trade moving.
+      </p>
+    </div>
+
+    <div class="fleet-grid">
+
+      <div class="fleet-card reveal">
+        <img src="images/vessel-1.jpg" alt="Maritime vessel">
+        <div class="fleet-label" data-en="MARITIME CONNECTIONS" data-fa="ارتباطات دریایی">MARITIME CONNECTIONS</div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <img src="images/vessel-2.jpg" alt="Commercial vessel">
+        <div class="fleet-label" data-en="GLOBAL SHIPPING" data-fa="حمل‌ونقل جهانی">GLOBAL SHIPPING</div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <img src="images/vessel-3.jpg" alt="Shipping operations">
+        <div class="fleet-label" data-en="OCEAN OPERATIONS" data-fa="عملیات دریایی">OCEAN OPERATIONS</div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <img src="images/vessel-4.jpg" alt="Maritime transport">
+        <div class="fleet-label" data-en="MARITIME INDUSTRY" data-fa="صنعت دریایی">MARITIME INDUSTRY</div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <img src="images/vessel-5.jpg" alt="Vessel at sea">
+        <div class="fleet-label" data-en="BEYOND BORDERS" data-fa="فراتر از مرزها">BEYOND BORDERS</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SEAFOOD -->
+
+<section class="section" id="seafood">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow" data-en="SEAFOOD & AQUACULTURE" data-fa="آبزیان و آبزی‌پروری">SEAFOOD & AQUACULTURE</div>
+      <h2 data-en="From the water. <span class='accent'>To the world.</span>" data-fa="از آب‌ها، <span class='accent'>به سراسر جهان.</span>">
+        From the water. <span class="accent">To the world.</span>
+      </h2>
+      <p data-en="Our seafood activities focus on shrimp and the opportunities of a connected international seafood market."
+         data-fa="فعالیت‌های دریایی ما بر میگو و فرصت‌های بازار جهانی و به‌هم‌پیوسته محصولات دریایی تمرکز دارد.">
+        Our seafood activities focus on shrimp and the opportunities of a connected international seafood market.
+      </p>
+    </div>
+
+    <div class="seafood-grid">
+
+      <article class="seafood-card reveal">
+        <img src="images/shrimp-1.jpg" alt="Vannamei shrimp">
+        <div class="seafood-info">
+          <span data-en="SEAFOOD PRODUCTS" data-fa="محصولات دریایی">SEAFOOD PRODUCTS</span>
+          <h3 data-en="Vannamei Shrimp" data-fa="میگوی وانامی">Vannamei Shrimp</h3>
+          <p data-en="A widely traded shrimp variety with an important role in the global seafood industry."
+             data-fa="یکی از گونه‌های پرمعامله میگو که نقش مهمی در صنعت جهانی محصولات دریایی دارد.">
+            A widely traded shrimp variety with an important role in the global seafood industry.
+          </p>
+        </div>
+      </article>
+
+      <article class="seafood-card reveal">
+        <img src="images/shrimp-2.jpg" alt="Black tiger shrimp">
+        <div class="seafood-info">
+          <span data-en="SEAFOOD PRODUCTS" data-fa="محصولات دریایی">SEAFOOD PRODUCTS</span>
+          <h3 data-en="Black Tiger Shrimp" data-fa="میگوی ببری سیاه">Black Tiger Shrimp</h3>
+          <p data-en="A distinctive shrimp variety valued in seafood markets for its appearance and culinary applications."
+             data-fa="گونه‌ای شاخص از میگو که در بازار محصولات دریایی به دلیل ظاهر و کاربردهای غذایی آن شناخته می‌شود.">
+            A distinctive shrimp variety valued in seafood markets for its appearance and culinary applications.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow" data-en="HOW WE WORK" data-fa="شیوه فعالیت ما">HOW WE WORK</div>
+      <h2 data-en="A clear path from <span class='accent'>source to market.</span>" data-fa="مسیر روشن از <span class='accent'>مبدأ تا بازار.</span>">
+        A clear path from <span class="accent">source to market.</span>
+      </h2>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-item reveal">
+        <span>01 / SOURCE</span>
+        <h3 data-en="Sourcing" data-fa="تأمین">Sourcing</h3>
+        <p data-en="Identifying products and business opportunities through trusted connections."
+           data-fa="شناسایی محصولات و فرصت‌های تجاری از طریق ارتباطات قابل اعتماد.">
+          Identifying products and business opportunities through trusted connections.
+        </p>
+      </div>
+
+      <div class="process-item reveal">
+        <span>02 / QUALITY</span>
+        <h3 data-en="Quality Focus" data-fa="تمرکز بر کیفیت">Quality Focus</h3>
+        <p data-en="Paying attention to product standards and customer requirements."
+           data-fa="توجه به استانداردهای محصول و نیازهای مشتریان.">
+          Paying attention to product standards and customer requirements.
+        </p>
+      </div>
+
+      <div class="process-item reveal">
+        <span>03 / LOGISTICS</span>
+        <h3 data-en="Coordination" data-fa="هماهنگی">Coordination</h3>
+        <p data-en="Supporting trade through logistics and maritime coordination."
+           data-fa="پشتیبانی از تجارت از طریق هماهنگی لجستیکی و دریایی.">
+          Supporting trade through logistics and maritime coordination.
+        </p>
+      </div>
+
+      <div class="process-item reveal">
+        <span>04 / DELIVERY</span>
+        <h3 data-en="Connections" data-fa="ارتباطات">Connections</h3>
+        <p data-en="Building lasting relationships between suppliers and international markets."
+           data-fa="ایجاد روابط پایدار میان تأمین‌کنندگان و بازارهای بین‌المللی.">
+          Building lasting relationships between suppliers and international markets.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="values-panel reveal">
+
+      <div>
+        <div class="eyebrow" data-en="OUR PRINCIPLES" data-fa="اصول ما">OUR PRINCIPLES</div>
+
+        <h2 data-en="Trust is the foundation. <span class='accent'>Progress is the direction.</span>" data-fa="اعتماد، پایه ماست. <span class='accent'>پیشرفت، مسیر ماست.</span>">
+          Trust is the foundation. <span class="accent">Progress is the direction.</span>
+        </h2>
+
+        <p data-en="We believe successful business is built through consistency, transparent communication and a commitment to doing things properly."
+           data-fa="ما باور داریم کسب‌وکار موفق با ثبات، ارتباط شفاف و تعهد به انجام درست کارها ساخته می‌شود.">
+          We believe successful business is built through consistency, transparent communication and a commitment to doing things properly.
+        </p>
+      </div>
+
+      <div class="values-list">
+        <div class="value-item" data-en="Integrity" data-fa="درستکاری">Integrity</div>
+        <div class="value-item" data-en="Reliability" data-fa="قابلیت اعتماد">Reliability</div>
+        <div class="value-item" data-en="Quality" data-fa="کیفیت">Quality</div>
+        <div class="value-item" data-en="Responsibility" data-fa="مسئولیت‌پذیری">Responsibility</div>
+        <div class="value-item" data-en="Partnership" data-fa="مشارکت">Partnership</div>
+        <div class="value-item" data-en="Long-term Vision" data-fa="نگاه بلندمدت">Long-term Vision</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact-section" id="contact">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow" data-en="LET'S CONNECT" data-fa="ارتباط با ما">LET'S CONNECT</div>
+
+      <h2 data-en="Let's build <span class='accent'>something meaningful.</span>" data-fa="بیایید <span class='accent'>ارتباطی ارزشمند</span> بسازیم.">
+        Let's build <span class="accent">something meaningful.</span>
+      </h2>
+
+      <p data-en="For business inquiries, seafood trading, shipping and partnership opportunities, get in touch with our team."
+         data-fa="برای درخواست‌های تجاری، تجارت آبزیان، حمل‌ونقل و فرصت‌های همکاری با تیم ما در ارتباط باشید.">
+        For business inquiries, seafood trading, shipping and partnership opportunities, get in touch with our team.
+      </p>
+    </div>
+
+    <div class="contact-panel reveal">
+
+      <div class="contact-info">
+        <h2 data-en="Connect with HIRMAN STAR." data-fa="با HIRMAN STAR در ارتباط باشید.">
+          Connect with HIRMAN STAR.
+        </h2>
+
+        <p data-en="We welcome professional inquiries and new business connections across the maritime and seafood industries."
+           data-fa="از درخواست‌های حرفه‌ای و ارتباطات تجاری جدید در حوزه‌های دریایی و محصولات دریایی استقبال می‌کنیم.">
+          We welcome professional inquiries and new business connections across the maritime and seafood industries.
+        </p>
+
+        <div class="contact-detail">
+          <span>GENERAL INQUIRIES</span>
+          <a href="mailto:info@hirmanstar.com">info@hirmanstar.com</a>
+        </div>
+
+        <div class="contact-detail">
+          <span>SALES & TRADING</span>
+          <a href="mailto:sales@hirmanstar.com">sales@hirmanstar.com</a>
+        </div>
+
+        <div class="contact-detail">
+          <span>WEBSITE</span>
+          <a href="https://hirmanstar.info" target="_blank" rel="noopener">hirmanstar.info</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+
+        <h3 data-en="Send an inquiry" data-fa="ارسال درخواست">Send an inquiry</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label data-en="YOUR NAME" data-fa="نام شما">YOUR NAME</label>
+            <input type="text" name="name" required placeholder="Full name">
+          </div>
+
+          <div class="field">
+            <label data-en="YOUR EMAIL" data-fa="ایمیل شما">YOUR EMAIL</label>
+            <input type="email" name="email" required placeholder="Email address">
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-en="SUBJECT" data-fa="موضوع">SUBJECT</label>
+
+          <select name="subject" required>
+            <option value="" data-en="Select a subject" data-fa="انتخاب موضوع">Select a subject</option>
+            <option value="Seafood Trading">Seafood Trading</option>
+            <option value="Shrimp Aquaculture">Shrimp Aquaculture</option>
+            <option value="Shipping & Logistics">Shipping & Logistics</option>
+            <option value="Business Partnership">Business Partnership</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label data-en="YOUR MESSAGE" data-fa="پیام شما">YOUR MESSAGE</label>
+          <textarea name="message" required placeholder="Write your inquiry here..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit" data-en="SEND INQUIRY ↗" data-fa="ارسال درخواست ↗">
+          SEND INQUIRY ↗
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <strong>HIRMAN STAR</strong>
+        <p data-en="Maritime expertise. Seafood opportunities. Global connections."
+           data-fa="تخصص دریایی، فرصت‌های آبزیان و ارتباطات جهانی.">
+          Maritime expertise. Seafood opportunities. Global connections.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+        <a href="#about" data-en="About" data-fa="درباره ما">About</a>
+        <a href="#business" data-en="Business" data-fa="فعالیت‌ها">Business</a>
+        <a href="#fleet" data-en="Fleet" data-fa="ناوگان">Fleet</a>
+        <a href="#seafood" data-en="Seafood" data-fa="آبزیان">Seafood</a>
+        <a href="#contact" data-en="Contact" data-fa="تماس">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> HIRMAN STAR. All rights reserved.</span>
+      <span data-en="BEYOND THE OCEAN." data-fa="فراتر از دریا.">BEYOND THE OCEAN.</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+/* HEADER SCROLL */
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 35);
+});
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* LANGUAGE SWITCH */
+
+let currentLanguage = "en";
+
+const languageButton = document.getElementById("languageButton");
+
+languageButton.addEventListener("click", () => {
+
+  currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.documentElement.dir =
+    currentLanguage === "fa" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-fa]").forEach(element => {
+
+    const value = element.getAttribute("data-" + currentLanguage);
+
+    if (value !== null) {
+      element.innerHTML = value;
+    }
+
+  });
+
+  languageButton.textContent =
+    currentLanguage === "en" ? "EN / FA" : "FA / EN";
+
+});
+
+/* REVEAL ON SCROLL */
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+
+      revealObserver.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* CONTACT EMAIL */
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const formData = new FormData(this);
+
+  const name = formData.get("name");
+  const email = formData.get("email");
+  const subject = formData.get("subject");
+  const message = formData.get("message");
+
+  const body =
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n\n" +
+    message;
+
+  const mailto =
+    "mailto:info@hirmanstar.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailto;
+
+});
+
+</script>
+
+</body>
+</html>
